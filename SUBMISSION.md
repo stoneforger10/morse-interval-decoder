@@ -12,4 +12,4 @@ One synthetic recording has a unique reading of `A 7`. A second contains a singl
 
 StudioNet finalized the deployment and both recording transactions. The deployed source matched GitHub. Contract reads confirmed that `A 7` had one indexed recording, while `E` and `T` had zero.
 
-[GitHub repository](https://github.com/stoneforger10/morse-interval-decoder) · [StudioNet contract](https://explorer-studio.genlayer.com/address/0x9957204445f4AC208A2E9FBCeEDEAF92a34daBC0) · [Live verification](LIVE_PROOFS.md)
+[GitHub repository](https://github.com/stoneforger10/morse-interval-decoder) · [StudioNet contract](https://explorer-studio.genlayer.com/address/0x34a92BA0F0d305A774E22c544A51a22004a38144) · [Live verification](LIVE_PROOFS.md)

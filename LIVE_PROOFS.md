@@ -1,12 +1,12 @@
 # StudioNet verification
 
-All three transactions reached `FINALIZED` with `SUCCESS` and `MAJORITY_AGREE`. Each receipt records three agreeing votes and validator execution. The deployed source matched commit `9718a7b0038444efecc9e1d6aff444a26713c440`.
+All three transactions reached `FINALIZED` with `SUCCESS` and `MAJORITY_AGREE`. Each receipt records validator execution. The deployed source matched commit `ebc718dc909f983817e593cd5fd80fa9f1b63c3e`.
 
-- [Contract](https://explorer-studio.genlayer.com/address/0x9957204445f4AC208A2E9FBCeEDEAF92a34daBC0)
-- [Deployment receipt](https://explorer-studio.genlayer.com/transactions/0x2c9a3b20d6e0f5fd551093cb11ca1fad752efc0a761f4c2c656c0c1c91abb25e)
-- `a-seven.wav` yielded `UNIQUE`. The index lists its digest under `A 7`. [Pinned recording](https://github.com/stoneforger10/morse-interval-decoder/blob/9718a7b0038444efecc9e1d6aff444a26713c440/fixtures/a-seven.wav) · [Receipt](https://explorer-studio.genlayer.com/transactions/0x86fd1fb3cbaaa170f0c9b2ccc488ebfdaa1c1bf495abc58e88332ba198cf5980)
-- `single-pulse.wav` yielded `AMBIGUOUS`. The observation holds `E` at dot durations of 100–150 ms and `T` at 40–50 ms, on the 5 ms grid. Both transcript entries are empty. [Pinned recording](https://github.com/stoneforger10/morse-interval-decoder/blob/9718a7b0038444efecc9e1d6aff444a26713c440/fixtures/single-pulse.wav) · [Receipt](https://explorer-studio.genlayer.com/transactions/0xc8ccaf0dc3cedc3c9346a65396ef3fe5e3969c6079186f2bb7fc7c1a2ea51c4e)
+- [Contract](https://explorer-studio.genlayer.com/address/0x34a92BA0F0d305A774E22c544A51a22004a38144)
+- [Deployment receipt](https://explorer-studio.genlayer.com/transactions/0x286d35fb079ba2a00d40e1854adaa0706a0fb547a7a5a0a2bc9a3626df704452)
+- `a-seven.wav` yielded `UNIQUE`. The index lists its digest under `A 7`. [Pinned recording](https://github.com/stoneforger10/morse-interval-decoder/blob/ebc718dc909f983817e593cd5fd80fa9f1b63c3e/fixtures/a-seven.wav) · [Receipt](https://explorer-studio.genlayer.com/transactions/0x254629470dc1d2a93f0f678850f85a487eb56ae69cb611fde08d765b7b9ab90e)
+- `single-pulse.wav` yielded `AMBIGUOUS`. The observation holds `E` at dot durations of 100–150 ms and `T` at 40–50 ms, on the 5 ms grid. Both transcript entries are empty. [Pinned recording](https://github.com/stoneforger10/morse-interval-decoder/blob/ebc718dc909f983817e593cd5fd80fa9f1b63c3e/fixtures/single-pulse.wav) · [Receipt](https://explorer-studio.genlayer.com/transactions/0x0db813f2fb0685e1d982cb4efa6c9d98b30e550a50115a4847b909dc28c73b8c)
 
 `PROOFS.json` records the receipts, timing measurements, candidate readings, and index lookups. `node scripts/live.mjs --verify-only` checks them against StudioNet using read-only RPC calls. [Machine-readable results](PROOFS.json)
 
-GenVM linter 0.11.0 validated the contract schema and reported `E025` and `E026` on the inline consensus callback and subsequent storage writes. StudioNet executed the callback and index writes in separate execution contexts, with the observed state shown above.
+GenVM lint, schema validation, and five direct tests passed. The direct tests adapt the SDK sandbox result envelope to the local harness and check that the validator rejects substituted audio. This release supersedes the first StudioNet deployment after correcting the error returned for altered or invalid recordings.

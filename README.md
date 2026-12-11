@@ -18,4 +18,4 @@ genvm-lint check contracts/MorseIntervalDecoder.py
 python -m pytest tests -q
 ```
 
-[StudioNet contract](https://explorer-studio.genlayer.com/address/0x9957204445f4AC208A2E9FBCeEDEAF92a34daBC0) · [Live verification](LIVE_PROOFS.md) · [Submission](SUBMISSION.md)
+[StudioNet contract](https://explorer-studio.genlayer.com/address/0x34a92BA0F0d305A774E22c544A51a22004a38144) · [Live verification](LIVE_PROOFS.md) · [Submission](SUBMISSION.md)
