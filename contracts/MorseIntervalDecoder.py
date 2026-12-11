@@ -88,12 +88,13 @@ def decode(runs):
 
 def observe(url, digest):
     response = gl.nondet.web.get(url)
-    if response.status != 200:
+    body = response.body
+    if response.status != 200 or body is None:
         raise gl.UserError("Pinned WAV unavailable")
-    if len(response.body) > LIMIT or hashlib.sha256(response.body).hexdigest() != digest:
+    if len(body) > LIMIT or hashlib.sha256(body).hexdigest() != digest:
         raise gl.UserError("WAV length or digest mismatch")
     try:
-        runs = measure(response.body)
+        runs = measure(body)
     except ValueError as error:
         raise gl.UserError(str(error)) from error
     candidates = decode(runs)
