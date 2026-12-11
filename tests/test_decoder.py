@@ -12,9 +12,20 @@ HOST = "https://raw.githubusercontent.com/"
 
 
 @pytest.fixture
-def decoder(direct_deploy):
+def decoder(direct_deploy, monkeypatch):
     contract = direct_deploy(str(ROOT / "contracts/MorseIntervalDecoder.py"))
-    return contract, sys.modules[type(contract._instance).__module__]
+    module = sys.modules[type(contract._instance).__module__]
+    vm = module.gl.vm
+
+    def direct_sandbox(callback):
+        # gltest 0.29.2 does not supply the SDK's sandbox result envelope.
+        try:
+            return vm.Return(callback())
+        except vm.UserError as error:
+            return error
+
+    monkeypatch.setattr(vm, "spawn_sandbox", direct_sandbox)
+    return contract, module
 
 
 def fixture(vm, name, *, body_override=None):

@@ -90,13 +90,13 @@ def observe(url, digest):
     response = gl.nondet.web.get(url)
     body = response.body
     if response.status != 200 or body is None:
-        raise gl.UserError("Pinned WAV unavailable")
+        raise gl.vm.UserError("Pinned WAV unavailable")
     if len(body) > LIMIT or hashlib.sha256(body).hexdigest() != digest:
-        raise gl.UserError("WAV length or digest mismatch")
+        raise gl.vm.UserError("WAV length or digest mismatch")
     try:
         runs = measure(body)
     except ValueError as error:
-        raise gl.UserError(str(error)) from error
+        raise gl.vm.UserError(str(error)) from error
     candidates = decode(runs)
     status = "UNREADABLE"
     if candidates:
@@ -116,11 +116,15 @@ class MorseIntervalDecoder(gl.Contract):
     def record(self, coordinate: str, digest: str) -> dict:
         if (len(coordinate) > 240 or not PATH.fullmatch(coordinate)
                 or coordinate.split("/")[1] in (".", "..") or not DIGEST.fullmatch(digest)):
-            raise gl.UserError("Expected a commit-pinned GitHub WAV path and lowercase SHA-256")
+            raise gl.vm.UserError("Expected a commit-pinned GitHub WAV path and lowercase SHA-256")
         if digest in self.recordings:
             return json.loads(self.recordings[digest])
         url = "https://raw.githubusercontent.com/" + coordinate
-        evidence = gl.eq_principle.strict_eq(lambda: observe(url, digest))
+
+        def acquire():
+            return observe(url, digest)
+
+        evidence = gl.eq_principle.strict_eq(acquire)
         result = {"url": url, "sha256": digest, **evidence}
         if result["status"] == "UNIQUE":
             transcript = next(iter(result["candidates_ms"]))
@@ -137,7 +141,7 @@ class MorseIntervalDecoder(gl.Contract):
     @gl.public.view
     def find(self, transcript: str, start: u64, limit: u32) -> dict:
         if not 1 <= limit <= 32 or len(transcript) > 125 or not re.fullmatch(r"[A-Z0-9]+(?: [A-Z0-9]+)*", transcript):
-            raise gl.UserError("Expected a transcript and a page size from 1 to 32")
+            raise gl.vm.UserError("Expected a transcript and a page size from 1 to 32")
         count = self.transcript_counts.get(transcript, u64(0))
         return {"count": count, "digests": [
             self.transcript_members[f"{transcript}:{index}"]
