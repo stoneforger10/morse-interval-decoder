@@ -10,4 +10,6 @@ Only a uniquely decoded recording enters the transcript index. Ambiguous recordi
 
 One synthetic recording has a unique reading of `A 7`. A second contains a single 120 ms tone. It can be a dot at a slower speed or a dash at a faster speed, yielding both `E` and `T`. That recording stays out of both transcript entries. The detector supports clean, 8 kHz mono PCM-16 recordings, the A–Z and 0–9 alphabet, and a documented range of dot durations.
 
-[GitHub repository](https://github.com/stoneforger10/morse-interval-decoder)
+StudioNet finalized the deployment and both recording transactions. The deployed source matched GitHub. Contract reads confirmed that `A 7` had one indexed recording, while `E` and `T` had zero.
+
+[GitHub repository](https://github.com/stoneforger10/morse-interval-decoder) · [StudioNet contract](https://explorer-studio.genlayer.com/address/0x9957204445f4AC208A2E9FBCeEDEAF92a34daBC0) · [Live verification](LIVE_PROOFS.md)
